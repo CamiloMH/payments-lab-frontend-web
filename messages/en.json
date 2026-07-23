@@ -1,0 +1,302 @@
+{
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "metadata": {
+    "appName": "Payments",
+    "description": "Payment methods integration sandbox (Webpay, Oneclick, Mercado Pago, Stripe).",
+    "store": "Store",
+    "product": "Product",
+    "checkout": "Checkout",
+    "checkoutResult": "Payment result",
+    "orders": "Orders",
+    "orderDetail": "Order detail",
+    "howToTest": "How to test"
+  },
+  "landing": {
+    "eyebrow": "Integration sandbox",
+    "title": "A sandbox to integrate payment methods",
+    "subtitle": "A portfolio project that demonstrates, end to end, how to integrate different payment methods: their real flows, states and errors, in a sandbox you can try yourself.",
+    "sandboxBadge": "Sandbox: no real money is charged",
+    "cta": {
+      "store": "View store",
+      "sandbox": "Enter the sandbox",
+      "howToTest": "How to test",
+      "github": "View the code on GitHub"
+    },
+    "methods": {
+      "eyebrow": "Active adapters",
+      "title": "Integrated payment methods",
+      "tag": "LIVE ADAPTER",
+      "tagSoon": "COMING SOON",
+      "webpay": {
+        "flow": "Redirect checkout: the shopper pays at Transbank and returns with the result."
+      },
+      "oneclick": {
+        "flow": "Card enrolled once; direct charge, no redirect."
+      },
+      "mercadoPago": {
+        "flow": "External wallet checkout with async webhook status."
+      },
+      "stripe": {
+        "flow": "Stripe-hosted checkout: the shopper pays at Stripe and returns with the result."
+      }
+    },
+    "preview": {
+      "eyebrow": "This is what the sandbox looks like",
+      "title": "A real store to try every flow",
+      "subtitle": "Catalog with live stock, cart and checkout: every purchase triggers a real integration against the chosen provider's sandbox.",
+      "cta": "Explore the catalog",
+      "items": [
+        { "name": "API sandbox kit", "price": "$12.490" },
+        { "name": "Webhook relay", "price": "$4.990" },
+        { "name": "Priority support", "price": "$89.990" }
+      ],
+      "addToCart": "Add to cart"
+    },
+    "architecture": {
+      "eyebrow": "How it's built",
+      "title": "Adding a new payment method never touches existing code",
+      "step": "Step {number}",
+      "layers": {
+        "checkout": {
+          "title": "Checkout orchestrates",
+          "body": "Reserves stock, creates the order, and resolves the chosen provider from a registry, without knowing any PSP's details."
+        },
+        "port": {
+          "title": "One shared port",
+          "body": "Every provider implements the same interface: initiate payment, confirm, verify, and refund."
+        },
+        "adapters": {
+          "title": "Interchangeable adapters",
+          "body": "Webpay, Oneclick, Mercado Pago, and Stripe are implementations of the same port, registered with a decorator: adding Khipu or Flow is just a new folder."
+        }
+      }
+    },
+    "paymentMethodNames": {
+      "webpay": "Webpay Plus",
+      "oneclick": "Oneclick",
+      "mercadoPago": "Mercado Pago",
+      "stripe": "Stripe"
+    },
+    "footer": {
+      "note": "Portfolio project: demonstrates payment integration, not a real product.",
+      "frontendRepo": "Frontend",
+      "backendRepo": "Backend",
+      "portfolio": "Portfolio"
+    }
+  },
+  "nav": {
+    "sandboxTag": "SANDBOX",
+    "store": "Store",
+    "orders": "Orders",
+    "howToTest": "How to test"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "goToPage": "Go to page {page}",
+    "pageOf": "Page {page} of {total}"
+  },
+  "store": {
+    "title": "Catalog",
+    "subtitle": "Demo products with live stock over WebSocket.",
+    "loading": "Loading catalog…",
+    "empty": "There are no products in the catalog yet.",
+    "productNotFound": "Product not found.",
+    "unitsAvailable": "{count, plural, one {# available} other {# available}}",
+    "soldOut": "Sold out",
+    "addToCart": "Add to cart",
+    "maxInCart": "Max in cart",
+    "addToCartError": "Couldn't add the product. Please try again."
+  },
+  "cart": {
+    "title": "Cart",
+    "loading": "Loading cart…",
+    "empty": "Your cart is empty.",
+    "emptyCta": "Go to store",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "total": "Total",
+    "goToCheckout": "Go to checkout",
+    "continueShopping": "Keep shopping",
+    "close": "Close cart",
+    "openCart": "Open cart ({count, plural, one {# item} other {# items}})"
+  },
+  "paymentMethods": {
+    "webpay": "Webpay Plus",
+    "oneclick": "Oneclick",
+    "mercadoPago": "Mercado Pago",
+    "stripe": "Stripe",
+    "unknown": "Unknown method"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "choosePaymentMethod": "Choose a payment method",
+    "comingSoon": "Coming soon",
+    "chooseCard": "Choose a card",
+    "noCards": "You have no enrolled cards yet.",
+    "addCard": "Add card",
+    "enrolling": "Starting enrollment…",
+    "enrollError": "Couldn't start enrollment. Please try again.",
+    "viewAvailableCards": "View available cards",
+    "pay": "Pay",
+    "startWebpay": "Start Webpay ↗",
+    "payWithOneclick": "Pay with Oneclick",
+    "processing": "Processing…",
+    "waitingConfirmation": "Waiting for payment confirmation…",
+    "enrollWaiting": "Finish the enrollment in the new tab…",
+    "enrollCancel": "Cancel",
+    "enrollSuccessTitle": "Card enrolled!",
+    "enrollSuccessBody": "You can now pay with Oneclick.",
+    "enrollErrorTitle": "Couldn't enroll the card",
+    "enrollErrorBody": "The enrollment was cancelled or rejected. You can try again.",
+    "enrollReturningIn": "Returning to checkout in {seconds, plural, one {# second} other {# seconds}}…",
+    "enrollContinue": "Continue",
+    "enrollBack": "Back",
+    "popupBlocked": "We couldn't open the tab automatically.",
+    "openManually": "Open manually ↗",
+    "genericError": "Couldn't start the payment. Please try again."
+  },
+  "checkoutResult": {
+    "title": "Payment result",
+    "loading": "Checking the order status…",
+    "notFound": "Order not found.",
+    "retry": "Retry payment",
+    "backToStore": "Back to store",
+    "viewOrder": "View order",
+    "paymentMethod": "Payment method",
+    "orderNumber": "Order number",
+    "orderId": "Order identifier",
+    "status": {
+      "paid": "Payment approved!",
+      "payment_failed": "The payment was rejected.",
+      "pending_payment": "Your payment is pending.",
+      "expired": "The reservation expired before the payment completed.",
+      "cancelled": "You cancelled the order.",
+      "refunded": "The payment was automatically refunded."
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "History of your purchases in the sandbox.",
+    "loading": "Loading orders…",
+    "empty": "You have no orders yet.",
+    "emptyCta": "Go to store",
+    "backToList": "Orders",
+    "notFound": "Order not found.",
+    "orderNumber": "Order number",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "total": "Total",
+    "paymentMethod": "Payment method",
+    "timelineTitle": "History",
+    "timelineEmpty": "No events recorded.",
+    "traceTitle": "Payment traceability",
+    "traceEmpty": "No payment traces recorded.",
+    "refund": "Request refund",
+    "refundConfirm": "Confirm the refund? The charge will be returned to the original payment method.",
+    "refundConfirmYes": "Yes, refund",
+    "refundConfirmNo": "No, go back",
+    "refundSuccess": "The order was refunded.",
+    "refundError": "Couldn't process the refund. Please try again.",
+    "cancel": "Cancel order",
+    "cancelConfirm": "Confirm cancelling this order? The reserved stock will be released.",
+    "cancelConfirmYes": "Yes, cancel",
+    "cancelConfirmNo": "No, go back",
+    "cancelSuccess": "The order was cancelled.",
+    "cancelError": "Couldn't cancel the order. Please try again.",
+    "retry": "Retry payment",
+    "status": {
+      "pending_payment": "Pending",
+      "paid": "Paid",
+      "payment_failed": "Rejected",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "events": {
+      "order_created": "Order created",
+      "payment_initiated": "Payment initiated",
+      "redirected_to_provider": "Redirected to provider",
+      "payment_confirmed": "Payment confirmed",
+      "payment_rejected": "Payment rejected",
+      "order_paid": "Order paid",
+      "payment_failed": "Payment failed",
+      "order_cancelled": "Order cancelled",
+      "order_expired": "Order expired",
+      "retry_started": "Retry started",
+      "refund_requested": "Refund requested",
+      "order_refunded": "Order refunded"
+    }
+  },
+  "paymentTraceType": {
+    "initiated": "Payment initiated",
+    "redirected": "Redirected to provider",
+    "confirmed": "Payment confirmed",
+    "rejected": "Payment rejected",
+    "refunded": "Refunded",
+    "refund_failed": "Refund failed"
+  },
+  "paymentTraceSource": {
+    "initiation": "Initiation",
+    "callback": "Return (callback)",
+    "webhook": "Webhook",
+    "verification": "Verification",
+    "refund": "Refund"
+  },
+  "howToTestPage": {
+    "title": "How to test",
+    "subtitle": "This demo runs in sandbox mode: use the test cards below, never your own.",
+    "stepsTitle": "Suggested flow",
+    "steps": [
+      "Go to the Store and add one or more products to your cart.",
+      "In the cart, review quantities and go to Checkout.",
+      "Choose a payment method. If you choose Oneclick, enroll a card with the checkout's \"Add card\" button.",
+      "Complete the payment with the test data below and check the result."
+    ],
+    "testCardsTitle": "Test cards (Transbank)",
+    "testCards": {
+      "columns": {
+        "type": "Type",
+        "number": "Number",
+        "cvv": "CVV",
+        "result": "Result"
+      },
+      "results": {
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "expiryNote": "Expiry is any future date for all of them.",
+      "redcompraNote": "Redcompra cards apply only to operations that allow Redcompra debit."
+    },
+    "webpayCard": {
+      "number": "Number",
+      "cvv": "CVV"
+    },
+    "webpayBank": {
+      "title": "Issuing bank (test RUT)",
+      "rut": "RUT",
+      "password": "Password"
+    },
+    "oneclickNote": "For Oneclick, enroll the same test card above from the checkout; then charges are direct, with no redirect.",
+    "mercadoPagoNote": "Mercado Pago requires the merchant's own test account; if this option isn't enabled, it hasn't been configured on this deployment yet.",
+    "stripeCards": {
+      "title": "Test cards (Stripe)",
+      "columns": {
+        "number": "Number",
+        "situation": "Situation"
+      },
+      "situations": {
+        "success": "Payment succeeds, no authentication required.",
+        "authentication": "Payment requires authentication (3D Secure).",
+        "declined": "Card is declined (insufficient_funds code).",
+        "unionpay": "UnionPay, with a variable length of 13 to 19 digits."
+      },
+      "note": "For all: fill Stripe's form with the number, any future expiry date, any CVC and any postal code."
+    }
+  }
+}

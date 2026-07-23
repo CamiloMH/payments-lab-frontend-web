@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+/**
+ * Sistema de diseño de Payments — "Bold Fintech Dark".
+ *
+ * Tema único, oscuro, de alto contraste: negro puro + starfield animado
+ * (ver `Starfield`), acento lima único, bordes hairline SIEMPRE visibles
+ * (nunca sombras suaves ni blur). Nada de glassmorphism, nada de modo claro.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --background: #050505;
+  --surface: #131316;
+  --surface-2: #1c1c20;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --primary: #c6ff3d;
+  --primary-foreground: #0a0a0b;
+  --foreground: #f2f2f0;
+  --muted: #96969c;
+  --success: #3ddc97;
+  --danger: #ff5c5c;
+  --warning: #ffb84d;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  /*
+   * Fondo tipo "cuaderno cuadriculado" / blueprint: una cuadrícula fina (grid
+   * menor) con una cuadrícula mayor cada 5 celdas, fija detrás del contenido.
+   * CSS puro (sin canvas). Los paneles opacos (bg-surface) tapan la grilla y
+   * crean el contraste; en el hero y los huecos, la grilla se ve.
+   */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size:
+      135px 135px,
+      135px 135px,
+      27px 27px,
+      27px 27px;
+  }
+
+  /* Glow de acento arriba-izquierda + viñeta que difumina la grilla en los bordes. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 560px at 12% -8%, rgba(198, 255, 61, 0.07), transparent 60%),
+      radial-gradient(ellipse 120% 120% at 50% 45%, transparent 52%, rgba(5, 5, 5, 0.6));
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+}
+
+/* ── Animaciones de entrada ──────────────────────────────────────────────── */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-check {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Entrada de la palabra que rota en el título del hero (proveedores). */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Empuje horizontal sutil y en bucle para el icono del CTA principal. */
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.22rem);
+  }
+}
+
+@utility animate-rise {
+  opacity: 0;
+  animation: fade-rise 0.6s var(--ease-out-soft) forwards;
+}
+@utility animate-slide-in-right {
+  animation: slide-in-right 0.35s var(--ease-out-soft) forwards;
+}
+@utility animate-pop-check {
+  animation: pop-check 0.5s var(--ease-out-soft) forwards;
+}
+@utility animate-word-in {
+  animation: word-in 0.45s var(--ease-out-soft) both;
+}
+@utility animate-arrow-nudge {
+  animation: arrow-nudge 1.5s var(--ease-out-soft) infinite;
+}
+
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+.spinner {
+  animation: spin 0.7s linear infinite;
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s var(--ease-out-soft) infinite;
+}
+
+.stagger > * {
+  opacity: 0;
+  animation: fade-rise 0.6s var(--ease-out-soft) forwards;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.19s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.24s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.29s;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 0.34s;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 0.39s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .stagger > *,
+  .animate-rise {
+    opacity: 1;
+  }
+}

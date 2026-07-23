@@ -1,0 +1,302 @@
+{
+  "common": {
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "metadata": {
+    "appName": "Payments",
+    "description": "Sandbox de integración de medios de pago (Webpay, Oneclick, Mercado Pago, Stripe).",
+    "store": "Tienda",
+    "product": "Producto",
+    "checkout": "Pagar",
+    "checkoutResult": "Resultado del pago",
+    "orders": "Órdenes",
+    "orderDetail": "Detalle de orden",
+    "howToTest": "Cómo probar"
+  },
+  "landing": {
+    "eyebrow": "Sandbox de integración",
+    "title": "Sandbox para integrar medios de pago",
+    "subtitle": "Proyecto de portafolio que demuestra, de punta a punta, cómo integrar distintos medios de pago: sus flujos reales, sus estados y sus errores, en un sandbox que puedes probar tú mismo.",
+    "sandboxBadge": "Sandbox: nadie paga dinero real",
+    "cta": {
+      "store": "Ver tienda",
+      "sandbox": "Entrar al sandbox",
+      "howToTest": "Cómo probar",
+      "github": "Ver el código en GitHub"
+    },
+    "methods": {
+      "eyebrow": "Adaptadores activos",
+      "title": "Métodos de pago integrados",
+      "tag": "ADAPTADOR EN VIVO",
+      "tagSoon": "PRÓXIMAMENTE",
+      "webpay": {
+        "flow": "Checkout con redirección: el usuario paga en Transbank y vuelve con el resultado."
+      },
+      "oneclick": {
+        "flow": "Tarjeta inscrita una vez; cobro directo, sin redirección."
+      },
+      "mercadoPago": {
+        "flow": "Checkout externo con wallet y estados asíncronos por webhook."
+      },
+      "stripe": {
+        "flow": "Checkout hospedado por Stripe: el usuario paga en Stripe y vuelve con el resultado."
+      }
+    },
+    "preview": {
+      "eyebrow": "Así se ve el sandbox",
+      "title": "Una tienda real para probar cada flujo",
+      "subtitle": "Catálogo con stock en vivo, carrito y checkout: cada compra dispara una integración real contra el sandbox del proveedor elegido.",
+      "cta": "Explorar el catálogo",
+      "items": [
+        { "name": "Kit sandbox de API", "price": "$12.490" },
+        { "name": "Relay de webhooks", "price": "$4.990" },
+        { "name": "Soporte prioritario", "price": "$89.990" }
+      ],
+      "addToCart": "Agregar al carrito"
+    },
+    "architecture": {
+      "eyebrow": "Cómo está construido",
+      "title": "Agregar un método de pago nuevo no toca código existente",
+      "step": "Paso {number}",
+      "layers": {
+        "checkout": {
+          "title": "Checkout orquesta",
+          "body": "Reserva stock, crea la orden y resuelve el proveedor elegido desde un registry, sin conocer los detalles de cada PSP."
+        },
+        "port": {
+          "title": "Un puerto común",
+          "body": "Todo proveedor implementa la misma interfaz: iniciar pago, confirmar, verificar y reembolsar."
+        },
+        "adapters": {
+          "title": "Adaptadores intercambiables",
+          "body": "Webpay, Oneclick, Mercado Pago y Stripe son implementaciones del mismo puerto, registradas con un decorador: agregar Khipu o Flow es solo una carpeta nueva."
+        }
+      }
+    },
+    "paymentMethodNames": {
+      "webpay": "Webpay Plus",
+      "oneclick": "Oneclick",
+      "mercadoPago": "Mercado Pago",
+      "stripe": "Stripe"
+    },
+    "footer": {
+      "note": "Proyecto de portafolio: demuestra integración de pagos, no es un producto real.",
+      "frontendRepo": "Frontend",
+      "backendRepo": "Backend",
+      "portfolio": "Portafolio"
+    }
+  },
+  "nav": {
+    "sandboxTag": "SANDBOX",
+    "store": "Tienda",
+    "orders": "Órdenes",
+    "howToTest": "Cómo probar"
+  },
+  "pagination": {
+    "label": "Paginación",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "goToPage": "Ir a la página {page}",
+    "pageOf": "Página {page} de {total}"
+  },
+  "store": {
+    "title": "Catálogo",
+    "subtitle": "Productos de demo con stock en vivo por WebSocket.",
+    "loading": "Cargando catálogo…",
+    "empty": "Aún no hay productos en el catálogo.",
+    "productNotFound": "No se encontró el producto.",
+    "unitsAvailable": "{count, plural, one {# disponible} other {# disponibles}}",
+    "soldOut": "Agotado",
+    "addToCart": "Agregar al carrito",
+    "maxInCart": "Máximo en carrito",
+    "addToCartError": "No se pudo agregar el producto. Intenta de nuevo."
+  },
+  "cart": {
+    "title": "Carrito",
+    "loading": "Cargando carrito…",
+    "empty": "Tu carrito está vacío.",
+    "emptyCta": "Ir a la tienda",
+    "quantity": "Cantidad",
+    "decrease": "Disminuir cantidad",
+    "increase": "Aumentar cantidad",
+    "remove": "Quitar",
+    "total": "Total",
+    "goToCheckout": "Ir a pagar",
+    "continueShopping": "Seguir comprando",
+    "close": "Cerrar carrito",
+    "openCart": "Abrir carrito ({count, plural, one {# artículo} other {# artículos}})"
+  },
+  "paymentMethods": {
+    "webpay": "Webpay Plus",
+    "oneclick": "Oneclick",
+    "mercadoPago": "Mercado Pago",
+    "stripe": "Stripe",
+    "unknown": "Método desconocido"
+  },
+  "checkout": {
+    "title": "Pagar",
+    "choosePaymentMethod": "Elige un método de pago",
+    "comingSoon": "Próximamente",
+    "chooseCard": "Elige una tarjeta",
+    "noCards": "Aún no tienes tarjetas inscritas.",
+    "addCard": "Agregar tarjeta",
+    "enrolling": "Iniciando inscripción…",
+    "enrollError": "No se pudo iniciar la inscripción. Intenta de nuevo.",
+    "viewAvailableCards": "Ver tarjetas disponibles",
+    "pay": "Pagar",
+    "startWebpay": "Iniciar Webpay ↗",
+    "payWithOneclick": "Pagar con Oneclick",
+    "processing": "Procesando…",
+    "waitingConfirmation": "Esperando confirmación del pago…",
+    "enrollWaiting": "Completa la inscripción en la pestaña nueva…",
+    "enrollCancel": "Cancelar",
+    "enrollSuccessTitle": "¡Tarjeta inscrita!",
+    "enrollSuccessBody": "Ya puedes pagar con Oneclick.",
+    "enrollErrorTitle": "No se pudo inscribir la tarjeta",
+    "enrollErrorBody": "La inscripción se canceló o fue rechazada. Puedes intentarlo de nuevo.",
+    "enrollReturningIn": "Volviendo al checkout en {seconds, plural, one {# segundo} other {# segundos}}…",
+    "enrollContinue": "Continuar",
+    "enrollBack": "Volver",
+    "popupBlocked": "No pudimos abrir la pestaña automáticamente.",
+    "openManually": "Abrir manualmente ↗",
+    "genericError": "No se pudo iniciar el pago. Intenta de nuevo."
+  },
+  "checkoutResult": {
+    "title": "Resultado del pago",
+    "loading": "Consultando el estado de la orden…",
+    "notFound": "No se encontró la orden.",
+    "retry": "Reintentar el pago",
+    "backToStore": "Volver a la tienda",
+    "viewOrder": "Ver la orden",
+    "paymentMethod": "Método de pago",
+    "orderNumber": "N.º de orden",
+    "orderId": "Identificador de la orden",
+    "status": {
+      "paid": "¡Pago aprobado!",
+      "payment_failed": "El pago fue rechazado.",
+      "pending_payment": "Tu pago está pendiente.",
+      "expired": "La reserva expiró antes de completar el pago.",
+      "cancelled": "Cancelaste la orden.",
+      "refunded": "El pago se reembolsó automáticamente."
+    }
+  },
+  "orders": {
+    "title": "Órdenes",
+    "subtitle": "Historial de tus compras en el sandbox.",
+    "loading": "Cargando órdenes…",
+    "empty": "Aún no tienes órdenes.",
+    "emptyCta": "Ir a la tienda",
+    "backToList": "Órdenes",
+    "notFound": "No se encontró la orden.",
+    "orderNumber": "N.º de orden",
+    "itemCount": "{count, plural, one {# ítem} other {# ítems}}",
+    "total": "Total",
+    "paymentMethod": "Método de pago",
+    "timelineTitle": "Historial",
+    "timelineEmpty": "Sin eventos registrados.",
+    "traceTitle": "Trazabilidad de pagos",
+    "traceEmpty": "Sin trazas de pago registradas.",
+    "refund": "Solicitar devolución",
+    "refundConfirm": "¿Confirmas la devolución? El cargo se reembolsará al medio de pago original.",
+    "refundConfirmYes": "Sí, devolver",
+    "refundConfirmNo": "No, volver",
+    "refundSuccess": "La orden fue reembolsada.",
+    "refundError": "No se pudo procesar la devolución. Intenta de nuevo.",
+    "cancel": "Cancelar orden",
+    "cancelConfirm": "¿Confirmas cancelar esta orden? Se liberará el stock reservado.",
+    "cancelConfirmYes": "Sí, cancelar",
+    "cancelConfirmNo": "No, volver",
+    "cancelSuccess": "La orden fue cancelada.",
+    "cancelError": "No se pudo cancelar la orden. Intenta de nuevo.",
+    "retry": "Reintentar pago",
+    "status": {
+      "pending_payment": "Pendiente",
+      "paid": "Pagado",
+      "payment_failed": "Rechazado",
+      "expired": "Expirado",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado"
+    },
+    "events": {
+      "order_created": "Orden creada",
+      "payment_initiated": "Pago iniciado",
+      "redirected_to_provider": "Redirigido al proveedor",
+      "payment_confirmed": "Pago confirmado",
+      "payment_rejected": "Pago rechazado",
+      "order_paid": "Orden pagada",
+      "payment_failed": "Pago fallido",
+      "order_cancelled": "Orden cancelada",
+      "order_expired": "Orden expirada",
+      "retry_started": "Reintento iniciado",
+      "refund_requested": "Devolución solicitada",
+      "order_refunded": "Orden reembolsada"
+    }
+  },
+  "paymentTraceType": {
+    "initiated": "Pago iniciado",
+    "redirected": "Redirigido al proveedor",
+    "confirmed": "Pago confirmado",
+    "rejected": "Pago rechazado",
+    "refunded": "Reembolsado",
+    "refund_failed": "Reembolso fallido"
+  },
+  "paymentTraceSource": {
+    "initiation": "Inicio",
+    "callback": "Retorno (callback)",
+    "webhook": "Webhook",
+    "verification": "Verificación",
+    "refund": "Reembolso"
+  },
+  "howToTestPage": {
+    "title": "Cómo probar",
+    "subtitle": "Esta demo corre en modo sandbox: usa las tarjetas de prueba de abajo, nunca las tuyas.",
+    "stepsTitle": "Flujo sugerido",
+    "steps": [
+      "Ve a la Tienda y agrega uno o más productos al carrito.",
+      "En el carrito, revisa las cantidades y ve a Pagar.",
+      "Elige un método de pago. Si eliges Oneclick, inscribe una tarjeta con el botón \"Agregar tarjeta\" del checkout.",
+      "Completa el pago con los datos de prueba de abajo y revisa el resultado."
+    ],
+    "testCardsTitle": "Tarjetas de prueba (Transbank)",
+    "testCards": {
+      "columns": {
+        "type": "Tipo",
+        "number": "Número",
+        "cvv": "CVV",
+        "result": "Resultado"
+      },
+      "results": {
+        "approved": "Aprobada",
+        "rejected": "Rechazada"
+      },
+      "expiryNote": "La expiración es cualquier fecha futura en todas.",
+      "redcompraNote": "Las Redcompra aplican solo a operaciones que permiten débito Redcompra."
+    },
+    "webpayCard": {
+      "number": "Número",
+      "cvv": "CVV"
+    },
+    "webpayBank": {
+      "title": "Banco emisor (RUT de prueba)",
+      "rut": "RUT",
+      "password": "Clave"
+    },
+    "oneclickNote": "Para Oneclick, inscribe la misma tarjeta de prueba de arriba desde el checkout; luego el cobro es directo, sin redirección.",
+    "mercadoPagoNote": "Mercado Pago requiere una cuenta de prueba propia del comercio; si no ves esta opción habilitada, aún no está configurada en este despliegue.",
+    "stripeCards": {
+      "title": "Tarjetas de prueba (Stripe)",
+      "columns": {
+        "number": "Número",
+        "situation": "Situación"
+      },
+      "situations": {
+        "success": "El pago se realiza correctamente, sin autenticación.",
+        "authentication": "El pago requiere autenticación (3D Secure).",
+        "declined": "La tarjeta se rechaza (código insufficient_funds).",
+        "unionpay": "UnionPay, con longitud variable de 13 a 19 dígitos."
+      },
+      "note": "En todas: rellena el formulario de Stripe con el número, cualquier fecha de caducidad futura, cualquier CVC y cualquier código postal."
+    }
+  }
+}
