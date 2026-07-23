@@ -21,8 +21,7 @@ de verdad. Consume la [API del backend](https://github.com/CamiloMH/payments-lab
   retorno automático al checkout.
 - **Órdenes**: historial paginado, detalle con línea de tiempo y trazabilidad de
   pagos, reintento, cancelación y devolución.
-- **Export estático** (`output: 'export'`) deployable a S3 + CloudFront, sin
-  servidor Node propio.
+
 
 ## Stack
 
@@ -86,12 +85,6 @@ src/
   i18n/              # navegación y routing de next-intl
 messages/            # traducciones es / en
 ```
-
-## Despliegue
-
-Build estático (`output: 'export'`, imágenes sin optimizar) servible desde
-S3 + CloudFront. El redirect de idioma y el mapeo a `index.html` se resuelven con
-una CloudFront Function (`infra/cloudfront/viewer-request.js`), sin servidor Node.
 
 ## Licencia
 
