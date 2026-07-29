@@ -1,6 +1,6 @@
 {
   "name": "payments-lab-frontend-web",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Front de payments-lab: landing bilingüe + tienda demo, export estático para S3/CloudFront.",
   "private": true,
   "packageManager": "pnpm@10.33.2",
