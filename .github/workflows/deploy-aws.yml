@@ -10,9 +10,12 @@ concurrency:
   group: deploy-aws
   cancel-in-progress: true
 
-# Necesario para poder crear y empujar el tag de release (paso "Cut release tag").
+# contents: write -> crear y empujar el tag de release (paso "Cut release tag").
+# actions: write  -> disparar release.yml a mano (paso "Trigger release workflow"),
+#   ya que el push del tag con GITHUB_TOKEN no dispara otros workflows.
 permissions:
   contents: write
+  actions: write
 
 env:
   AWS_REGION: us-east-1
@@ -76,9 +79,7 @@ jobs:
 
       # Solo corre cuando alguien sube la versión en package.json y no se ha
       # tageado todavía. Crea el mismo tag anotado (mensaje = sección del
-      # CHANGELOG) que generaba `pnpm release` a mano; el push del tag dispara
-      # el workflow "Release" (.github/workflows/release.yml), que publica el
-      # GitHub Release con esas notas.
+      # CHANGELOG) que generaba `pnpm release` a mano.
       - name: Cut release tag
         if: steps.tag.outputs.exists == 'false'
         run: |
@@ -87,3 +88,9 @@ jobs:
           node scripts/changelog-section.mjs "${{ steps.pkg.outputs.tag }}" > /tmp/release-notes.md
           git tag -a "${{ steps.pkg.outputs.tag }}" -F /tmp/release-notes.md
           git push origin "${{ steps.pkg.outputs.tag }}"
+
+      - name: Trigger release workflow
+        if: steps.tag.outputs.exists == 'false'
+        run: gh workflow run release.yml --ref main -f tag="${{ steps.pkg.outputs.tag }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
