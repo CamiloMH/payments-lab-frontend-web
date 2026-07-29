@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Crea un tag anotado, lo publica y genera el GitHub Release con el bloque
-# correspondiente de CHANGELOG.md.
+# Crea un tag anotado con el bloque correspondiente de CHANGELOG.md y lo
+# publica. El push del tag dispara .github/workflows/release.yml, que
+# publica el GitHub Release con esas mismas notas; este script no llama a
+# `gh release create` para no duplicar esa creación con el workflow.
 # Uso: pnpm release <version>   (ej. pnpm release 1.2.0)
 #
-# Requiere: git, gh (GitHub CLI — https://cli.github.com/)
-#   Windows: winget install --id GitHub.cli
-#   Luego:   gh auth login
+# Requiere: git
 set -euo pipefail
 
 VERSION="${1:-}"
@@ -19,15 +19,6 @@ fi
 
 if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9._-]+)?$'; then
   echo "Error: versión inválida '$VERSION'. Formato esperado: x.y.z o x.y.z-prerelease" >&2
-  exit 1
-fi
-
-if ! command -v gh &>/dev/null; then
-  echo "Error: GitHub CLI (gh) no está instalado." >&2
-  echo "  Windows : winget install --id GitHub.cli" >&2
-  echo "  macOS   : brew install gh" >&2
-  echo "  Linux   : https://github.com/cli/cli/blob/trunk/docs/install_linux.md" >&2
-  echo "Después ejecuta: gh auth login" >&2
   exit 1
 fi
 
@@ -71,13 +62,6 @@ ${CHANGELOG_BLOCK}"
 echo "→ Publicando ${TAG} en origin..."
 git push origin "$TAG"
 
-# ── Crear GitHub Release ────────────────────────────────────────────────────
-
-echo "→ Creando GitHub Release ${TAG}..."
-gh release create "$TAG" \
-  --title "payments-lab-frontend-web ${TAG}" \
-  --notes "${CHANGELOG_BLOCK}"
-
 echo ""
-echo "✓ ${TAG} publicado y release creado."
-echo "  $(gh release view "$TAG" --json url --jq '.url')"
+echo "✓ ${TAG} publicado. El workflow 'Release' publicará el GitHub Release"
+echo "  con este mismo changelog en unos segundos."

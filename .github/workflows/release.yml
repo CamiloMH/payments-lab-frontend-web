@@ -1,0 +1,33 @@
+name: Release
+
+# Se corta un release empujando un tag semver (ej. v1.2.0); lo más fácil con
+# `pnpm release 1.2.0` (scripts/release.sh), o automáticamente desde
+# deploy-aws.yml cuando sube la versión en package.json. El tag dispara este
+# workflow, que publica un GitHub Release con la sección correspondiente de
+# CHANGELOG.md.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract CHANGELOG section for ${{ github.ref_name }}
+        run: node scripts/changelog-section.mjs "${{ github.ref_name }}" > RELEASE_NOTES.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: payments-lab-frontend-web ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          draft: false
+          prerelease: false

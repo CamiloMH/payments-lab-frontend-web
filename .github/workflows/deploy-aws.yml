@@ -1,0 +1,89 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {} # permite lanzarlo a mano desde la pestaña Actions
+
+# Evita despliegues solapados: si llega un push nuevo, cancela el anterior.
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: true
+
+# Necesario para poder crear y empujar el tag de release (paso "Cut release tag").
+permissions:
+  contents: write
+
+env:
+  AWS_REGION: us-east-1
+  NEXT_PUBLIC_API_URL: https://api.payments.camilomunoz.dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        # Sin `version:`: lee la versión fijada en el campo "packageManager"
+        # de package.json, así CI y el entorno local nunca quedan desalineados.
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static export
+        run: pnpm build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync to S3
+        # --delete elimina del bucket lo que ya no existe en out/.
+        run: aws s3 sync ./out "s3://${{ vars.AWS_S3_BUCKET }}" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
+
+      - name: Read version from package.json
+        id: pkg
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check if release tag already exists
+        id: tag
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.pkg.outputs.tag }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Solo corre cuando alguien sube la versión en package.json y no se ha
+      # tageado todavía. Crea el mismo tag anotado (mensaje = sección del
+      # CHANGELOG) que generaba `pnpm release` a mano; el push del tag dispara
+      # el workflow "Release" (.github/workflows/release.yml), que publica el
+      # GitHub Release con esas notas.
+      - name: Cut release tag
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          node scripts/changelog-section.mjs "${{ steps.pkg.outputs.tag }}" > /tmp/release-notes.md
+          git tag -a "${{ steps.pkg.outputs.tag }}" -F /tmp/release-notes.md
+          git push origin "${{ steps.pkg.outputs.tag }}"
