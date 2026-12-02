@@ -8,6 +8,7 @@ import { Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { routing } from '@/i18n/routing';
+import { SITE } from '@/lib/site';
 
 import '../globals.css';
 
@@ -31,9 +32,33 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'metadata' });
   const appName = t('appName');
+  const description = t('description');
+  const images = [
+    {
+      url: SITE.ogImage.path,
+      width: SITE.ogImage.width,
+      height: SITE.ogImage.height,
+      alt: description,
+    },
+  ];
   return {
+    metadataBase: new URL(SITE.url),
     title: { template: `${appName} · %s`, default: appName },
-    description: t('description'),
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: appName,
+      title: appName,
+      description,
+      locale,
+      images,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: appName,
+      description,
+      images,
+    },
   };
 }
 
